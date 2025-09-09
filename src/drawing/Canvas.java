@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class Canvas extends JPanel {
+public class Canvas extends JPanel { // JPanel --> The drawing area inside the window
 
     private List<Line> lines = new ArrayList<>();
 
@@ -16,7 +16,7 @@ public class Canvas extends JPanel {
     public void addLine(Point p1, Point p2) {
         lines.add( new Line(p1, p2) );
         System.out.println("Line from (" + p1.getX() + ", " + p1.getY() + ") to (" + p2.getX() + ", " + p2.getY() + ")");
-        repaint(); // ---> refreshes the panel (screen), To trigger paintComponent and draw immediately
+        repaint(); // ask Swing to call paintComponent soon ---> refreshes the panel (screen), To trigger paintComponent and draw immediately
     }
 
 

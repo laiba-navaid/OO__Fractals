@@ -45,13 +45,15 @@ public class App {
         pen.lineTo(100, 100);
 
         // JFrame will be in main
-        JFrame frame = new JFrame("Laiba Navaid Canvas");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(400, 400);
-        frame.add(canvas);
-        frame.setVisible(true); //if false then nothing shows
+        // The window (Title bar, close button, border)
+        JFrame frame = new JFrame("Laiba Navaid Canvas"); // Creates a new window (frame). The text becomes the title at the top of the window.
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Without this, the window may close but the program might keep running in the background.
+        frame.setSize(400, 400); // This is how big your window will appear.
+        frame.add(canvas); // Adds a component (your canvas, usually a JPanel) into the window. That’s where ur drawing or UI will appear. Without adding, the frame would just stay empty gray.
+        frame.setVisible(true); // Makes the window actually appear on the screen. If false, the window is created in memory but never shown.
 
         System.out.println("\nProgram completed successfully.");
+        //**Important: The program does not stop here. Swing keeps running its event loop in the background so the window stays open.
 
     }
 }
