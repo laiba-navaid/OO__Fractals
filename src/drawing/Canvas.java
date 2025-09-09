@@ -1,0 +1,32 @@
+package drawing;
+
+import geometry.Point;
+import geometry.Line;
+import javax.swing.JPanel;
+import java.awt.Graphics;
+import java.util.ArrayList;
+import java.util.List;
+
+
+public class Canvas extends JPanel {
+
+    private List<Line> lines = new ArrayList<>();
+
+
+    public void addLine(Point p1, Point p2) {
+        lines.add( new Line(p1, p2) );
+        System.out.println("Line from (" + p1.getX() + ", " + p1.getY() + ") to (" + p2.getX() + ", " + p2.getY() + ")");
+        repaint(); // ---> refreshes the panel (screen), To trigger paintComponent and draw immediately
+    }
+
+
+    @Override
+    protected void paintComponent(Graphics g) { // It's where you do ur drawing
+        super.paintComponent(g); // wiping the board
+        for (Line line : lines) { //"For each Line inside the collection lines, take it out one by one and call it line."
+            g.drawLine( (int) line.startPoint.getX(), (int) line.startPoint.getY(), (int) line.endPoint.getX(), (int) line.endPoint.getY() );
+        }
+    }
+
+}
+
