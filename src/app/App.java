@@ -44,7 +44,7 @@ public class App {
         pen.lineTo(100, 200);
         pen.lineTo(100, 100);
 
-        // JFrame will be in main
+        // Display JFrame(Window)
         // The window (Title bar, close button, border)
         JFrame frame = new JFrame("Laiba Navaid Canvas"); // Creates a new window (frame). The text becomes the title at the top of the window.
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Without this, the window may close but the program might keep running in the background.
